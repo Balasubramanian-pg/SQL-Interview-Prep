@@ -21,15 +21,15 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: light blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -44,9 +44,8 @@ theme:
     - navigation.instant.progress
     - navigation.tracking
     - navigation.tabs
-    - navigation.tabs.sticky
-    - navigation.sections
     - navigation.indexes
+    - navigation.prune
     - navigation.top
     - navigation.footer
     - search.suggest
@@ -95,6 +94,9 @@ extra:
 
 extra_css:
   - assets/extra.css
+
+extra_javascript:
+  - assets/extra.js
 
 copyright: >-
   Curated by <a href="https://github.com/Balasubramanian-pg" target="_blank" rel="noopener">Balasubramanian PG</a>

@@ -1,61 +1,132 @@
-/* Subtle GitBook-style visual polish for MkDocs Material */
+/* ---------- Tokens ---------- */
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #0f766e;
+  --md-primary-bg-color: var(--md-default-fg-color);
+  --md-primary-bg-color--light: var(--md-default-fg-color--light);
+  --md-typeset-a-color: #0f766e;
+  --md-accent-fg-color: #0d9488;
+}
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-default-bg-color: #16181d;
+  --md-code-bg-color: #1e2128;
+  --md-default-fg-color: #e6e8ec;
+  --md-default-fg-color--light: #a3a9b5;
+  --md-primary-fg-color: #5eead4;
+  --md-primary-bg-color: #e6e8ec;
+  --md-primary-bg-color--light: #a3a9b5;
+  --md-typeset-a-color: #5eead4;
+  --md-accent-fg-color: #99f6e4;
+}
+
+/* ---------- Fonts ---------- */
 :root {
   --md-text-font: "Avenir Next Cyr", "Avenir Next", "Avenir", "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --md-heading-font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --md-code-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-
-body,
-.md-typeset {
-  font-family: var(--md-text-font);
-  font-size: 0.85rem;
-  line-height: 1.65;
-}
-
-.md-typeset h1,
-.md-typeset h2,
-.md-typeset h3,
-.md-typeset h4,
-.md-typeset h5,
-.md-typeset h6,
-.md-header__topic,
-.md-nav__title,
-.md-tabs__link {
+body, .md-typeset { font-family: var(--md-text-font); }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-typeset h5, .md-typeset h6,
+.md-header__topic, .md-nav__title, .md-tabs__link {
   font-family: var(--md-heading-font);
 }
 
-.md-typeset h1 {
-  font-weight: 700;
-  letter-spacing: -0.025em;
+/* ---------- Header and tabs: flat, quiet ---------- */
+.md-header, .md-tabs {
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
 }
+.md-header, .md-header--shadow { box-shadow: 0 1px 0 var(--md-default-fg-color--lightest); }
+.md-tabs { border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-tabs__link { margin-top: .6rem; height: 1.6rem; }
+.md-tabs__item--active .md-tabs__link { box-shadow: inset 0 -2px var(--md-primary-fg-color); }
+.md-search__form { background: var(--md-code-bg-color); border-radius: .4rem; }
+.md-header__source { width: auto; }
+.md-source__repository { display: none; }
 
-.md-typeset h2 {
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
-  padding-bottom: 0.3rem;
-}
+/* ---------- Reading surface ---------- */
+.md-grid { max-width: 66rem; }
+.md-typeset { font-size: .82rem; line-height: 1.7; }
+.md-content__inner { max-width: 38rem; margin-inline: auto; }
+.md-typeset h1 { color: var(--md-default-fg-color); font-weight: 700; letter-spacing: -.025em; }
+.md-typeset h2 { font-weight: 600; letter-spacing: -.015em; margin-top: 2.4em; }
+.md-typeset h3 { font-weight: 600; }
+.md-typeset pre > code { border-radius: .5rem; }
 
-.md-typeset pre > code {
-  border-radius: 0.45rem;
-}
-
-.md-typeset table:not([class]) {
-  border-radius: 0.4rem;
-  overflow: hidden;
-}
-
+/* Tables: rules between rows, no box */
+.md-typeset table:not([class]) { border: 0; box-shadow: none; background: transparent; }
 .md-typeset table:not([class]) th {
   font-weight: 600;
+  border-bottom: 2px solid var(--md-default-fg-color--lighter);
 }
 
-.md-nav__item .md-nav__link {
-  font-size: 0.72rem;
+/* ---------- Left nav ---------- */
+.md-nav { font-size: .7rem; line-height: 1.45; }
+.md-nav--primary .md-nav__link--active { font-weight: 600; }
+
+/* ---------- Desktop: fading outline and focus mode ---------- */
+.focus-toggle, .read-progress { display: none; }
+
+@media screen and (min-width: 76.25em) and (hover: hover) {
+  .md-sidebar__scrollwrap {
+    transition: opacity .22s ease, transform .22s ease;
+  }
+
+  /* Right outline is hidden until hover or keyboard focus */
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    opacity: 0;
+    transform: scale(.94);
+    transform-origin: right top;
+  }
+  /* Small tick marks show where to hover */
+  .md-sidebar--secondary:not([hidden])::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    right: .4rem;
+    width: .9rem;
+    height: 4.5rem;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      var(--md-default-fg-color--lighter) 0 2px, transparent 2px .6rem);
+    transition: opacity .2s;
+  }
+  .md-sidebar--secondary:hover::after,
+  .md-sidebar--secondary:focus-within::after { opacity: 0; }
+
+  /* Focus mode also hides the left nav. Space stays reserved, so text never jumps. */
+  .focus-mode .md-sidebar--primary .md-sidebar__scrollwrap {
+    opacity: 0;
+    transform: scale(.94);
+    transform-origin: left top;
+  }
+  .focus-mode .md-sidebar--secondary::after,
+  .focus-mode .md-tabs { display: none; }
+
+  .md-sidebar:hover .md-sidebar__scrollwrap,
+  .md-sidebar:focus-within .md-sidebar__scrollwrap,
+  .focus-mode .md-sidebar:hover .md-sidebar__scrollwrap,
+  .focus-mode .md-sidebar:focus-within .md-sidebar__scrollwrap {
+    opacity: 1;
+    transform: none;
+  }
+
+  .focus-toggle { display: block; }
+  .focus-mode .focus-toggle { color: var(--md-primary-fg-color); }
 }
 
-.md-typeset blockquote {
-  border-left-color: var(--md-primary-fg-color);
-  background: var(--md-code-bg-color);
-  border-radius: 0 0.35rem 0.35rem 0;
-  padding: 0.6rem 1rem;
+/* ---------- Reading progress ---------- */
+.read-progress {
+  display: block;
+  position: fixed;
+  inset: 0 auto auto 0;
+  height: 2px;
+  width: 100%;
+  background: var(--md-primary-fg-color);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-sidebar__scrollwrap { transition: none; }
 }

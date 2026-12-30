@@ -36,8 +36,9 @@ def natural_key(text: str):
 
 def clean_title(name: str) -> str:
     stem = name[:-3] if name.lower().endswith(".md") else name
-    stem = stem.strip()
-    return stem
+    # Drop list prefixes like "12. " or "11 - " (order still follows the filename)
+    stem = re.sub(r"^\s*\d+(\.\s+|\s+-\s+)", "", stem).strip()
+    return "Overview" if stem.lower() == "readme" else stem
 
 
 def is_readme(filename: str) -> bool:
