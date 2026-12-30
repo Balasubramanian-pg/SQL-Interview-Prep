@@ -1,0 +1,10 @@
+# Generated MkDocs staging & build artifacts
+docs_site/
+site/
+mkdocs.build.yml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

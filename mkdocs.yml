@@ -1,0 +1,101 @@
+site_name: SQL Interview Prep
+site_url: https://balasubramanian-pg.github.io/SQL-Interview-Prep/
+site_description: >-
+  Free, open-source SQL Interview Prep wiki with 479 markdown guides:
+  29 company-specific question sets (Deloitte, EY, PwC, KPMG, Amex, Infosys,
+  Walmart, TCS), Easy–Hard problems, 67 reusable SQL patterns, 26 cheat sheets,
+  fundamentals, and the SQL Manifesto for Data Analysts, Engineers & Scientists.
+site_author: Balasubramanian PG
+
+repo_name: Balasubramanian-pg/SQL-Interview-Prep
+repo_url: https://github.com/Balasubramanian-pg/SQL-Interview-Prep
+edit_uri: edit/main/
+
+docs_dir: docs_site
+site_dir: site
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/database-search
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.select
+    - content.action.edit
+    - toc.follow
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\._]+'
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Balasubramanian-pg/SQL-Interview-Prep
+      name: SQL Interview Prep on GitHub
+  generator: false
+
+extra_css:
+  - assets/extra.css
+
+copyright: >-
+  Curated by <a href="https://github.com/Balasubramanian-pg" target="_blank" rel="noopener">Balasubramanian PG</a>
+  &middot; <a href="https://balasubramanian-pg.github.io/SQL-Interview-Prep/llms.txt">llms.txt</a>
