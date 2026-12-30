@@ -34,7 +34,7 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   font:
-    text: Inter
+    text: Onest
     code: JetBrains Mono
   icon:
     logo: material/database-search

@@ -1,22 +1,37 @@
 /* Subtle GitBook-style visual polish for MkDocs Material */
 :root {
-  --md-text-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --md-text-font: "Avenir Next Cyr", "Avenir Next", "Avenir", "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --md-heading-font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --md-code-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+body,
 .md-typeset {
+  font-family: var(--md-text-font);
   font-size: 0.85rem;
   line-height: 1.65;
 }
 
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6,
+.md-header__topic,
+.md-nav__title,
+.md-tabs__link {
+  font-family: var(--md-heading-font);
+}
+
 .md-typeset h1 {
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .md-typeset h2 {
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
   padding-bottom: 0.3rem;
 }
